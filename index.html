@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Complete Tutorial</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <style>
+    :root {
+      --mongodb-green: #47A248;
+      --mongodb-dark: #001E2B;
+      --mongodb-light: #13AA52;
+      --mongodb-blue: #00684A;
+    }
+    
+    body {
+      padding-top: 70px;
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, var(--mongodb-green), var(--mongodb-dark));
+      padding: 100px 0;
+      margin-bottom: 30px;
+    }
+    
+    .section {
+      padding: 60px 0;
+      border-bottom: 1px solid #eaeaea;
+    }
+    
+    .section:last-of-type {
+      border-bottom: none;
+    }
+    
+    .section-title {
+      color: var(--mongodb-dark);
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--mongodb-green);
+      display: inline-block;
+    }
+    
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--mongodb-green);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+      border-radius: 10px 10px 0 0 !important;
+      font-weight: 600;
+      background-color: var(--mongodb-dark) !important;
+    }
+    
+    .bg-mongodb-green {
+      background-color: var(--mongodb-green) !important;
+    }
+    
+    .bg-mongodb-dark {
+      background-color: var(--mongodb-dark) !important;
+    }
+    
+    .text-mongodb-green {
+      color: var(--mongodb-green) !important;
+    }
+    
+    pre {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--mongodb-light);
+    }
+    
+    code {
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+    
+    .alert {
+      border-radius: 8px;
+      border: none;
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--mongodb-green);
+      margin-bottom: 1rem;
+    }
+    
+    .comparison-table th {
+      background-color: var(--mongodb-dark);
+      color: white;
+    }
+    
+    .mongodb-badge {
+      background-color: var(--mongodb-green);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .nav-pills .nav-link.active {
+      background-color: var(--mongodb-green) !important;
+    }
+    
+    .btn-mongodb {
+      background-color: var(--mongodb-green);
+      border-color: var(--mongodb-green);
+      color: white;
+    }
+    
+    .btn-mongodb:hover {
+      background-color: var(--mongodb-blue);
+      border-color: var(--mongodb-blue);
+      color: white;
+    }
+    
+    .doc-card {
+      border-top: 4px solid var(--mongodb-green);
+    }
+    
+    .query-visual {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-left: 4px solid var(--mongodb-green);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-card {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 70px 0;
+      }
+      
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 40px 0;
+      }
+      
+      pre {
+        font-size: 0.8rem;
+        padding: 15px;
+      }
+    }
+    
+    .bs-tooltip {
+      position: relative;
+    }
+    
+    .bs-tooltip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--mongodb-dark);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .bs-tooltip:hover::after {
+      opacity: 1;
+    }
+    
+    footer {
+      background-color: var(--mongodb-dark) !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--mongodb-dark);">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-leaf me-2"></i>MongoDB Tutor
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#intro"><i class="fas fa-info-circle me-1"></i>Intro</a></li>
+        <li class="nav-item"><a class="nav-link" href="#basics"><i class="fas fa-play me-1"></i>Basics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#crud"><i class="fas fa-database me-1"></i>CRUD</a></li>
+        <li class="nav-item"><a class="nav-link" href="#queries"><i class="fas fa-search me-1"></i>Queries</a></li>
+        <li class="nav-item"><a class="nav-link" href="#aggregation"><i class="fas fa-chart-bar me-1"></i>Aggregation</a></li>
+        <li class="nav-item"><a class="nav-link" href="#indexes"><i class="fas fa-tachometer-alt me-1"></i>Indexes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#advanced"><i class="fas fa-cogs me-1"></i>Advanced</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-section text-center text-white">
+  <div class="container">
+    <h1 class="display-4 mb-3">MongoDB Complete Tutorial</h1>
+    <p class="lead mb-4">Master NoSQL database with document-oriented architecture</p>
+    <div class="mt-4">
+      <a href="#basics" class="btn btn-light btn-lg me-2"><i class="fas fa-play me-1"></i>Start Learning</a>
+      <a href="#advanced" class="btn btn-outline-light btn-lg"><i class="fas fa-graduation-cap me-1"></i>Advanced Topics</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="row quick-nav mt-4 mb-5">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center animate-card">
+        <div class="card-body">
+          <i class="fas fa-database feature-icon"></i>
+          <h5 class="card-title">Document Database</h5>
+          <p class="card-text">JSON-like documents with dynamic schemas</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center animate-card">
+        <div class="card-body">
+          <i class="fas fa-bolt feature-icon"></i>
+          <h5 class="card-title">High Performance</h5>
+          <p class="card-text">Embedded data model for faster queries</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center animate-card">
+        <div class="card-body">
+          <i class="fas fa-expand-arrows-alt feature-icon"></i>
+          <h5 class="card-title">Scalability</h5>
+          <p class="card-text">Horizontal scaling with sharding</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center animate-card">
+        <div class="card-body">
+          <i class="fas fa-tools feature-icon"></i>
+          <h5 class="card-title">Rich Query API</h5>
+          <p class="card-text">Powerful query language and aggregation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="intro" class="container section">
+  <h2 class="section-title"><i class="fas fa-info-circle me-2"></i>Introduction to MongoDB</h2>
+  
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card h-100 animate-card">
+        <div class="card-body">
+          <h5 class="card-title">What is MongoDB?</h5>
+          <p class="card-text">MongoDB is a NoSQL document database that provides high performance, high availability, and easy scalability.</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><i class="fas fa-check text-mongodb-green me-2"></i><strong>Document-Oriented:</strong> Stores data in JSON-like documents</li>
+            <li class="list-group-item"><i class="fas fa-check text-mongodb-green me-2"></i><strong>Schema-less:</strong> Flexible data model</li>
+            <li class="list-group-item"><i class="fas fa-check text-mongodb-green me-2"></i><strong>Scalable:</strong> Horizontal scaling with sharding</li>
+            <li class="list-group-item"><i class="fas fa-check text-mongodb-green me-2"></i><strong>High Performance:</strong> Embedded data model reduces joins</li>
+            <li class="list-group-item"><i class="fas fa-check text-mongodb-green me-2"></i><strong>Rich Query Language:</strong> Supports complex queries</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="card h-100 animate-card">
+        <div class="card-body">
+          <h5 class="card-title">Key Concepts</h5>
+          <div class="table-responsive">
+            <table class="table table-hover comparison-table">
+              <thead>
+                <tr>
+                  <th>MongoDB</th>
+                  <th>SQL Equivalent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Database</td>
+                  <td>Database</td>
+                </tr>
+                <tr>
+                  <td>Collection</td>
+                  <td>Table</td>
+                </tr>
+                <tr>
+                  <td>Document</td>
+                  <td>Row</td>
+                </tr>
+                <tr>
+                  <td>Field</td>
+                  <td>Column</td>
+                </tr>
+                <tr>
+                  <td>Embedded Document</td>
+                  <td>Join</td>
+                </tr>
+                <tr>
+                  <td>Index</td>
+                  <td>Index</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card animate-card">
+        <div class="card-body">
+          <h5 class="card-title">Document Structure Example</h5>
+          <pre><code class="language-javascript">{
+  "_id": ObjectId("507f1f77bcf86cd799439011"),
+  "name": "John Doe",
+  "age": 30,
+  "email": "john@example.com",
+  "address": {
+    "street": "123 Main St",
+    "city": "New York",
+    "country": "USA"
+  },
+  "hobbies": ["reading", "gaming", "hiking"],
+  "created_at": ISODate("2024-01-15T10:30:00Z")
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="basics" class="container section">
+  <h2 class="section-title"><i class="fas fa-play me-2"></i>MongoDB Basics</h2>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-terminal me-1"></i> Starting MongoDB</h5>
+    </div>
+    <div class="card-body">
+      <p>Start MongoDB shell (mongosh):</p>
+      <pre><code class="language-bash"># Start MongoDB service
+sudo systemctl start mongod
+
+# Connect to MongoDB shell
+mongosh
+
+# Or connect to specific host/port
+mongosh "mongodb://localhost:27017"</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-green text-white">
+      <h5 class="mb-0"><i class="fas fa-database me-1"></i> Database Operations</h5>
+    </div>
+    <div class="card-body">
+      <p>Show all databases:</p>
+      <pre><code class="language-javascript">show dbs</code></pre>
+      
+      <p class="mt-3">Create/Use database (created implicitly):</p>
+      <pre><code class="language-javascript">use myDatabase</code></pre>
+      
+      <p class="mt-3">Check current database:</p>
+      <pre><code class="language-javascript">db</code></pre>
+      
+      <p class="mt-3">Drop current database:</p>
+      <pre><code class="language-javascript">db.dropDatabase()</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-table me-1"></i> Collection Operations</h5>
+    </div>
+    <div class="card-body">
+      <p>Show all collections in current database:</p>
+      <pre><code class="language-javascript">show collections</code></pre>
+      
+      <p class="mt-3">Create a collection:</p>
+      <pre><code class="language-javascript">db.createCollection("users")</code></pre>
+      
+      <p class="mt-3">Create collection with options:</p>
+      <pre><code class="language-javascript">db.createCollection("logs", {
+  capped: true,
+  size: 100000,
+  max: 1000
+})</code></pre>
+      
+      <p class="mt-3">Drop a collection:</p>
+      <pre><code class="language-javascript">db.users.drop()</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="crud" class="container section">
+  <h2 class="section-title"><i class="fas fa-database me-2"></i>CRUD Operations</h2>
+  
+  <div class="row">
+    <div class="col-md-12">
+      <ul class="nav nav-pills mb-4" id="crudTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="create-tab" data-bs-toggle="pill" data-bs-target="#create" type="button">Create</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="read-tab" data-bs-toggle="pill" data-bs-target="#read" type="button">Read</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="update-tab" data-bs-toggle="pill" data-bs-target="#update" type="button">Update</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="delete-tab" data-bs-toggle="pill" data-bs-target="#delete" type="button">Delete</button>
+        </li>
+      </ul>
+      
+      <div class="tab-content" id="crudTabContent">
+        <!-- CREATE Tab -->
+        <div class="tab-pane fade show active" id="create" role="tabpanel">
+          <div class="card animate-card">
+            <div class="card-header bg-success text-white">
+              <h5 class="mb-0"><i class="fas fa-plus-circle me-1"></i> Create Operations</h5>
+            </div>
+            <div class="card-body">
+              <p>Insert single document:</p>
+              <pre><code class="language-javascript">db.users.insertOne({
+  name: "John Doe",
+  age: 30,
+  email: "john@example.com",
+  status: "active"
+})</code></pre>
+              
+              <p class="mt-3">Insert multiple documents:</p>
+              <pre><code class="language-javascript">db.users.insertMany([
+  {
+    name: "Alice Smith",
+    age: 25,
+    email: "alice@example.com",
+    status: "active"
+  },
+  {
+    name: "Bob Johnson",
+    age: 35,
+    email: "bob@example.com",
+    status: "inactive"
+  },
+  {
+    name: "Charlie Brown",
+    age: 28,
+    email: "charlie@example.com",
+    status: "active"
+  }
+])</code></pre>
+              
+              <div class="alert alert-info mt-3">
+                <i class="fas fa-info-circle me-2"></i>
+                MongoDB automatically adds a unique <code>_id</code> field if not provided.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- READ Tab -->
+        <div class="tab-pane fade" id="read" role="tabpanel">
+          <div class="card animate-card">
+            <div class="card-header bg-info text-white">
+              <h5 class="mb-0"><i class="fas fa-search me-1"></i> Read Operations</h5>
+            </div>
+            <div class="card-body">
+              <p>Find all documents:</p>
+              <pre><code class="language-javascript">db.users.find()</code></pre>
+              
+              <p class="mt-3">Find with pretty formatting:</p>
+              <pre><code class="language-javascript">db.users.find().pretty()</code></pre>
+              
+              <p class="mt-3">Find first matching document:</p>
+              <pre><code class="language-javascript">db.users.findOne({ status: "active" })</code></pre>
+              
+              <p class="mt-3">Count documents:</p>
+              <pre><code class="language-javascript">db.users.countDocuments()
+db.users.countDocuments({ status: "active" })</code></pre>
+            </div>
+          </div>
+        </div>
+        
+        <!-- UPDATE Tab -->
+        <div class="tab-pane fade" id="update" role="tabpanel">
+          <div class="card animate-card">
+            <div class="card-header bg-warning text-dark">
+              <h5 class="mb-0"><i class="fas fa-edit me-1"></i> Update Operations</h5>
+            </div>
+            <div class="card-body">
+              <p>Update single document:</p>
+              <pre><code class="language-javascript">db.users.updateOne(
+  { name: "John Doe" },  // Filter
+  { $set: { age: 31 } }  // Update
+)</code></pre>
+              
+              <p class="mt-3">Update multiple documents:</p>
+              <pre><code class="language-javascript">db.users.updateMany(
+  { status: "active" },
+  { $set: { last_login: new Date() } }
+)</code></pre>
+              
+              <p class="mt-3">Replace entire document:</p>
+              <pre><code class="language-javascript">db.users.replaceOne(
+  { name: "John Doe" },
+  { 
+    name: "John Doe",
+    age: 32,
+    email: "john.doe@example.com",
+    updated_at: new Date()
+  }
+)</code></pre>
+              
+              <p class="mt-3">Update operators:</p>
+              <pre><code class="language-javascript">// Increment a value
+db.users.updateOne(
+  { name: "John Doe" },
+  { $inc: { age: 1 } }
+)
+
+// Add to array
+db.users.updateOne(
+  { name: "John Doe" },
+  { $push: { hobbies: "swimming" } }
+)
+
+// Remove from array
+db.users.updateOne(
+  { name: "John Doe" },
+  { $pull: { hobbies: "reading" } }
+)
+
+// Rename field
+db.users.updateMany(
+  {},
+  { $rename: { "email": "email_address" } }
+)</code></pre>
+            </div>
+          </div>
+        </div>
+        
+        <!-- DELETE Tab -->
+        <div class="tab-pane fade" id="delete" role="tabpanel">
+          <div class="card animate-card">
+            <div class="card-header bg-danger text-white">
+              <h5 class="mb-0"><i class="fas fa-trash me-1"></i> Delete Operations</h5>
+            </div>
+            <div class="card-body">
+              <p>Delete single document:</p>
+              <pre><code class="language-javascript">db.users.deleteOne({ name: "John Doe" })</code></pre>
+              
+              <p class="mt-3">Delete multiple documents:</p>
+              <pre><code class="language-javascript">db.users.deleteMany({ status: "inactive" })</code></pre>
+              
+              <p class="mt-3">Delete all documents (empty collection):</p>
+              <pre><code class="language-javascript">db.users.deleteMany({})</code></pre>
+              
+              <div class="alert alert-danger mt-3">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Warning:</strong> Deleting documents cannot be undone. Always double-check your filter!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="queries" class="container section">
+  <h2 class="section-title"><i class="fas fa-search me-2"></i>Querying Documents</h2>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-filter me-1"></i> Basic Query Operators</h5>
+    </div>
+    <div class="card-body">
+      <p>Comparison operators:</p>
+      <pre><code class="language-javascript">// Equality
+db.users.find({ age: 30 })
+
+// Greater than
+db.users.find({ age: { $gt: 25 } })
+
+// Less than or equal
+db.users.find({ age: { $lte: 35 } })
+
+// Not equal
+db.users.find({ status: { $ne: "inactive" } })
+
+// In array
+db.users.find({ age: { $in: [25, 30, 35] } })
+
+// Not in array
+db.users.find({ age: { $nin: [20, 40] } })
+
+// Exists check
+db.users.find({ email: { $exists: true } })</code></pre>
+      
+      <p class="mt-3">Logical operators:</p>
+      <pre><code class="language-javascript">// AND (implicit)
+db.users.find({ age: { $gt: 25 }, status: "active" })
+
+// AND (explicit)
+db.users.find({
+  $and: [
+    { age: { $gt: 25 } },
+    { status: "active" }
+  ]
+})
+
+// OR
+db.users.find({
+  $or: [
+    { status: "active" },
+    { age: { $lt: 30 } }
+  ]
+})
+
+// NOR (neither condition true)
+db.users.find({
+  $nor: [
+    { status: "active" },
+    { age: { $lt: 30 } }
+  ]
+})
+
+// NOT
+db.users.find({
+  age: { $not: { $gt: 30 } }
+})</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-green text-white">
+      <h5 class="mb-0"><i class="fas fa-search-plus me-1"></i> Advanced Querying</h5>
+    </div>
+    <div class="card-body">
+      <p>Querying embedded documents:</p>
+      <pre><code class="language-javascript">// Exact match
+db.users.find({ "address.city": "New York" })
+
+// Using dot notation
+db.users.find({ "address.city": "New York", "address.country": "USA" })</code></pre>
+      
+      <p class="mt-3">Querying arrays:</p>
+      <pre><code class="language-javascript">// Match array element
+db.users.find({ hobbies: "reading" })
+
+// Match all elements
+db.users.find({ hobbies: { $all: ["reading", "gaming"] } })
+
+// Match array size
+db.users.find({ hobbies: { $size: 3 } })
+
+// Element match
+db.users.find({
+  hobbies: { $elemMatch: { $regex: /^g/ } }
+})</code></pre>
+      
+      <p class="mt-3">Regular expressions:</p>
+      <pre><code class="language-javascript">// Case-insensitive search
+db.users.find({ name: { $regex: /john/i } })
+
+// Starts with
+db.users.find({ email: { $regex: /^john/ } })
+
+// Ends with
+db.users.find({ email: { $regex: /\.com$/ } })</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0"><i class="fas fa-sort me-1"></i> Projection, Sort & Limit</h5>
+    </div>
+    <div class="card-body">
+      <p>Field projection (select specific fields):</p>
+      <pre><code class="language-javascript">// Include specific fields
+db.users.find({}, { name: 1, email: 1 })
+
+// Exclude specific fields
+db.users.find({}, { _id: 0, password: 0 })
+
+// Mix include/exclude (only _id can be excluded when including)
+db.users.find({}, { name: 1, email: 1, _id: 0 })</code></pre>
+      
+      <p class="mt-3">Sorting results:</p>
+      <pre><code class="language-javascript">// Sort ascending by age
+db.users.find().sort({ age: 1 })
+
+// Sort descending by name
+db.users.find().sort({ name: -1 })
+
+// Multiple sort criteria
+db.users.find().sort({ status: 1, age: -1 })</code></pre>
+      
+      <p class="mt-3">Limiting and skipping:</p>
+      <pre><code class="language-javascript">// Limit results
+db.users.find().limit(10)
+
+// Skip first N documents
+db.users.find().skip(5)
+
+// Pagination (skip + limit)
+db.users.find()
+  .skip(20)  // Page 3 (0-9, 10-19, 20-29)
+  .limit(10)</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="aggregation" class="container section">
+  <h2 class="section-title"><i class="fas fa-chart-bar me-2"></i>Aggregation Framework</h2>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-filter me-1"></i> Aggregation Pipeline Stages</h5>
+    </div>
+    <div class="card-body">
+      <p>Basic aggregation example:</p>
+      <pre><code class="language-javascript">db.orders.aggregate([
+  // Stage 1: Filter documents
+  { $match: { status: "completed" } },
+  
+  // Stage 2: Group documents
+  { $group: {
+    _id: "$customer_id",
+    total: { $sum: "$amount" },
+    count: { $sum: 1 }
+  }},
+  
+  // Stage 3: Sort results
+  { $sort: { total: -1 } },
+  
+  // Stage 4: Limit results
+  { $limit: 10 }
+])</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-green text-white">
+      <h5 class="mb-0"><i class="fas fa-cogs me-1"></i> Common Aggregation Stages</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>$match</strong> - Filter documents:</p>
+          <pre><code class="language-javascript">{ $match: { status: "active", age: { $gt: 25 } } }</code></pre>
+          
+          <p><strong>$group</strong> - Group by field:</p>
+          <pre><code class="language-javascript">{ $group: {
+  _id: "$department",
+  avgSalary: { $avg: "$salary" },
+  totalEmployees: { $sum: 1 }
+}}</code></pre>
+          
+          <p><strong>$project</strong> - Reshape documents:</p>
+          <pre><code class="language-javascript">{ $project: {
+  name: 1,
+  fullName: { $concat: ["$firstName", " ", "$lastName"] },
+  year: { $year: "$createdAt" }
+}}</code></pre>
+        </div>
+        <div class="col-md-6">
+          <p><strong>$sort</strong> - Sort documents:</p>
+          <pre><code class="language-javascript">{ $sort: { age: -1, name: 1 } }</code></pre>
+          
+          <p><strong>$limit</strong> - Limit results:</p>
+          <pre><code class="language-javascript">{ $limit: 10 }</code></pre>
+          
+          <p><strong>$skip</strong> - Skip documents:</p>
+          <pre><code class="language-javascript">{ $skip: 5 }</code></pre>
+          
+          <p><strong>$unwind</strong> - Deconstruct array:</p>
+          <pre><code class="language-javascript">{ $unwind: "$hobbies" }</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0"><i class="fas fa-calculator me-1"></i> Aggregation Operators</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Arithmetic Operators:</strong></p>
+          <pre><code class="language-javascript">$add    // Addition
+$subtract  // Subtraction
+$multiply  // Multiplication
+$divide    // Division
+$mod       // Modulus</code></pre>
+          
+          <p><strong>Array Operators:</strong></p>
+          <pre><code class="language-javascript">$size      // Array size
+$slice     // Array subset
+$concatArrays  // Combine arrays</code></pre>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Accumulator Operators ($group stage):</strong></p>
+          <pre><code class="language-javascript">$sum    // Sum of values
+$avg    // Average value
+$min    // Minimum value
+$max    // Maximum value
+$first  // First value in group
+$last   // Last value in group
+$push   // Collect values into array
+$addToSet // Collect unique values</code></pre>
+          
+          <p><strong>String Operators:</strong></p>
+          <pre><code class="language-javascript">$concat    // Concatenate strings
+$substr    // Substring
+$toUpper   // Convert to uppercase
+$toLower   // Convert to lowercase</code></pre>
+        </div>
+      </div>
+      
+      <div class="query-visual mt-3">
+        <h6><i class="fas fa-lightbulb me-2"></i>Aggregation Example: User Statistics</h6>
+        <pre><code class="language-javascript">db.users.aggregate([
+  // Filter active users
+  { $match: { status: "active" } },
+  
+  // Group by age range
+  { $group: {
+    _id: {
+      $switch: {
+        branches: [
+          { case: { $lt: ["$age", 20] }, then: "Under 20" },
+          { case: { $lt: ["$age", 30] }, then: "20-29" },
+          { case: { $lt: ["$age", 40] }, then: "30-39" }
+        ],
+        default: "40+"
+      }
+    },
+    count: { $sum: 1 },
+    avgAge: { $avg: "$age" }
+  }},
+  
+  // Sort by count descending
+  { $sort: { count: -1 } }
+])</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="indexes" class="container section">
+  <h2 class="section-title"><i class="fas fa-tachometer-alt me-2"></i>Indexes & Performance</h2>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-search me-1"></i> Index Management</h5>
+    </div>
+    <div class="card-body">
+      <p>Create indexes:</p>
+      <pre><code class="language-javascript">// Create single field index
+db.users.createIndex({ email: 1 })  // 1 for ascending, -1 for descending
+
+// Create compound index
+db.users.createIndex({ last_name: 1, first_name: 1 })
+
+// Create unique index
+db.users.createIndex({ email: 1 }, { unique: true })
+
+// Create TTL index (auto-delete after 24 hours)
+db.logs.createIndex({ created_at: 1 }, { expireAfterSeconds: 86400 })
+
+// Create text index for full-text search
+db.articles.createIndex({ content: "text", title: "text" })</code></pre>
+      
+      <p class="mt-3">List all indexes:</p>
+      <pre><code class="language-javascript">db.users.getIndexes()</code></pre>
+      
+      <p class="mt-3">Drop index:</p>
+      <pre><code class="language-javascript">db.users.dropIndex("email_1")
+db.users.dropIndex({ email: 1 })</code></pre>
+      
+      <p class="mt-3">Check query performance with explain():</p>
+      <pre><code class="language-javascript">db.users.find({ email: "john@example.com" }).explain("executionStats")</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-warning text-dark">
+      <h5 class="mb-0"><i class="fas fa-lightbulb me-1"></i> Index Best Practices</h5>
+    </div>
+    <div class="card-body">
+      <ul>
+        <li>Create indexes on fields used in queries, sorts, and aggregations</li>
+        <li>Use compound indexes for queries with multiple conditions</li>
+        <li>Consider query selectivity (more unique values = better index)</li>
+        <li>Monitor index usage and remove unused indexes</li>
+        <li>Use covered queries when possible (index contains all needed fields)</li>
+        <li>Be careful with index creation on large collections (can block operations)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="advanced" class="container section">
+  <h2 class="section-title"><i class="fas fa-cogs me-2"></i>Advanced MongoDB Features</h2>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-dark text-white">
+      <h5 class="mb-0"><i class="fas fa-exchange-alt me-1"></i> Transactions</h5>
+    </div>
+    <div class="card-body">
+      <p>MongoDB supports multi-document ACID transactions:</p>
+      <pre><code class="language-javascript">const session = db.getMongo().startSession();
+session.startTransaction();
+
+try {
+  const users = session.getDatabase("bank").users;
+  const accounts = session.getDatabase("bank").accounts;
+  
+  // Transfer money between accounts
+  users.updateOne(
+    { _id: "user1" },
+    { $inc: { balance: -100 } },
+    { session }
+  );
+  
+  users.updateOne(
+    { _id: "user2" },
+    { $inc: { balance: 100 } },
+    { session }
+  );
+  
+  // Log the transaction
+  accounts.insertOne({
+    from: "user1",
+    to: "user2",
+    amount: 100,
+    timestamp: new Date()
+  }, { session });
+  
+  session.commitTransaction();
+} catch (error) {
+  session.abortTransaction();
+  throw error;
+} finally {
+  session.endSession();
+}</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-mongodb-green text-white">
+      <h5 class="mb-0"><i class="fas fa-code-branch me-1"></i> Lookup (Joins)</h5>
+    </div>
+    <div class="card-body">
+      <p>Perform SQL-like joins with $lookup:</p>
+      <pre><code class="language-javascript">db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customers",           // Collection to join
+      localField: "customer_id",   // Field from orders
+      foreignField: "_id",         // Field from customers
+      as: "customer_info"          // Output array field
+    }
+  },
+  {
+    $unwind: "$customer_info"      // Convert array to object
+  },
+  {
+    $project: {
+      order_id: 1,
+      amount: 1,
+      customer_name: "$customer_info.name",
+      customer_email: "$customer_info.email"
+    }
+  }
+])</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0"><i class="fas fa-bell me-1"></i> Change Streams</h5>
+    </div>
+    <div class="card-body">
+      <p>Real-time data changes monitoring:</p>
+      <pre><code class="language-javascript">const changeStream = db.collection("orders").watch();
+
+changeStream.on("change", (change) => {
+  console.log("Change detected:", change);
+  
+  switch (change.operationType) {
+    case "insert":
+      console.log("New document:", change.fullDocument);
+      break;
+    case "update":
+      console.log("Updated document:", change.documentKey);
+      console.log("Updated fields:", change.updateDescription.updatedFields);
+      break;
+    case "delete":
+      console.log("Deleted document:", change.documentKey);
+      break;
+  }
+});</code></pre>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-warning text-dark">
+      <h5 class="mb-0"><i class="fas fa-shield-alt me-1"></i> Security & Authentication</h5>
+    </div>
+    <div class="card-body">
+      <p>Create user with roles:</p>
+      <pre><code class="language-javascript">use admin
+
+db.createUser({
+  user: "appUser",
+  pwd: "securePassword123",
+  roles: [
+    { role: "readWrite", db: "myapp" },
+    { role: "read", db: "reports" }
+  ]
+})</code></pre>
+      
+      <p class="mt-3">Connect with authentication:</p>
+      <pre><code class="language-javascript">mongosh "mongodb://appUser:securePassword123@localhost:27017/myapp"</code></pre>
+      
+      <p class="mt-3">Built-in roles:</p>
+      <ul>
+        <li><code>read</code> - Read-only access</li>
+        <li><code>readWrite</code> - Read and write access</li>
+        <li><code>dbAdmin</code> - Database administration</li>
+        <li><code>userAdmin</code> - User management</li>
+        <li><code>clusterAdmin</code> - Cluster administration</li>
+        <li><code>root</code> - Superuser (all privileges)</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="card mb-4 animate-card">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0"><i class="fas fa-sitemap me-1"></i> Replication & Sharding</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h6>Replication (High Availability)</h6>
+          <p>MongoDB uses replica sets for data redundancy:</p>
+          <ul>
+            <li>Primary node (handles all writes)</li>
+            <li>Secondary nodes (replicate data, can handle reads)</li>
+            <li>Automatic failover</li>
+            <li>Data redundancy</li>
+          </ul>
+          <pre><code class="language-bash"># Initialize replica set
+rs.initiate({
+  _id: "rs0",
+  members: [
+    { _id: 0, host: "mongodb1:27017" },
+    { _id: 1, host: "mongodb2:27017" },
+    { _id: 2, host: "mongodb3:27017" }
+  ]
+})</code></pre>
+        </div>
+        <div class="col-md-6">
+          <h6>Sharding (Horizontal Scaling)</h6>
+          <p>Distribute data across multiple servers:</p>
+          <ul>
+            <li>Shard servers (store data)</li>
+            <li>Config servers (store metadata)</li>
+            <li>Mongos routers (route queries)</li>
+            <li>Automatic data distribution</li>
+          </ul>
+          <pre><code class="language-javascript">// Enable sharding for database
+sh.enableSharding("mydb")
+
+// Shard collection with shard key
+sh.shardCollection("mydb.users", { country: 1, _id: 1 })</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white text-center p-4">
+  <div class="container">
+    <p class="mb-2">© 2025 MongoDB Complete Tutorial | Document Database Mastery</p>
+    <p class="mb-0">
+      <a href="#intro" class="text-white me-3"><i class="fas fa-arrow-up me-1"></i>Back to Top</a>
+      <a href="https://www.mongodb.com/docs/" target="_blank" class="text-white me-3"><i class="fas fa-book me-1"></i>Official Docs</a>
+      <a href="https://university.mongodb.com/" target="_blank" class="text-white"><i class="fas fa-graduation-cap me-1"></i>MongoDB University</a>
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('MongoDB UI/UX Tutorial Loaded');
+  
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 70,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+  
+  // Add active class to nav links on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  
+  window.addEventListener('scroll', function() {
+    let current = '';
+    
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      const sectionHeight = section.clientHeight;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+  
+  // Copy code functionality
+  document.querySelectorAll('pre').forEach(preElement => {
+    const copyButton = document.createElement('button');
+    copyButton.innerHTML = '<i class="far fa-copy"></i>';
+    copyButton.className = 'btn btn-sm btn-outline-light copy-btn';
+    copyButton.title = 'Copy code';
+    
+    preElement.style.position = 'relative';
+    preElement.appendChild(copyButton);
+    
+    copyButton.addEventListener('click', function() {
+      const code = preElement.querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalHTML = copyButton.innerHTML;
+        copyButton.innerHTML = '<i class="fas fa-check"></i>';
+        copyButton.classList.remove('btn-outline-light');
+        copyButton.classList.add('btn-success');
+        
+        setTimeout(() => {
+          copyButton.innerHTML = originalHTML;
+          copyButton.classList.remove('btn-success');
+          copyButton.classList.add('btn-outline-light');
+        }, 2000);
+      });
+    });
+  });
+  
+  // Initialize tooltips
+  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+  tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl);
+  });
+  
+  // Add animation to cards when they come into view
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-card');
+      }
+    });
+  }, observerOptions);
+  
+  document.querySelectorAll('.card').forEach(card => {
+    observer.observe(card);
+  });
+  
+  // Mobile menu auto-close on click
+  document.querySelectorAll('.navbar-nav .nav-link').forEach(navLink => {
+    navLink.addEventListener('click', () => {
+      const navbarCollapse = document.querySelector('.navbar-collapse');
+      if (navbarCollapse.classList.contains('show')) {
+        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+        bsCollapse.hide();
+      }
+    });
+  });
+  
+  // Tab content animation
+  const tabPanes = document.querySelectorAll('.tab-pane');
+  tabPanes.forEach(pane => {
+    pane.addEventListener('show.bs.tab', () => {
+      const cards = pane.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.classList.remove('animate-card');
+        setTimeout(() => card.classList.add('animate-card'), 50);
+      });
+    });
+  });
+  
+  // Console greeting
+  console.log('%c🍃 MongoDB Tutorial Ready!', 'color: #47A248; font-size: 18px; font-weight: bold;');
+  console.log('%cMaster NoSQL with our comprehensive guide!', 'color: #00684A;');
+  
+  // Add MongoDB green theme to Prism
+  const style = document.createElement('style');
+  style.textContent = `
+    .token.keyword { color: #569cd6; }
+    .token.string { color: #ce9178; }
+    .token.number { color: #b5cea8; }
+    .token.comment { color: #6a9955; }
+    .token.function { color: #dcdcaa; }
+    .token.operator { color: #d4d4d4; }
+    .token.punctuation { color: #d4d4d4; }
+  `;
+  document.head.appendChild(style);
+});
+</script>
+</body>
+</html>
